@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
 const spaceGrotesk = Space_Grotesk({
 	subsets: ["latin"],
@@ -66,7 +67,26 @@ export default function RootLayout({
 			lang="en"
 			className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
 		>
-			<body>{children}</body>
+			<body className="min-h-screen bg-background text-foreground antialiased">
+				{children}
+				<Toaster
+					position="bottom-right"
+					toastOptions={{
+						style: {
+							background: "var(--color-surface)",
+							border: "1px solid var(--color-border-default)",
+							color: "var(--color-text-primary)",
+							fontFamily: "var(--font-sans)",
+							fontSize: "0.875rem",
+						},
+						classNames: {
+							success:
+								"!border-[var(--color-status-success)]/30 !text-[var(--color-status-success)]",
+							error: "!border-[var(--color-status-danger)]/30",
+						},
+					}}
+				/>
+			</body>
 		</html>
 	);
 }
