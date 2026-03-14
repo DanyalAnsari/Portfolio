@@ -16,6 +16,46 @@ const jetbrainsMono = JetBrains_Mono({
 	display: "swap",
 });
 
+export const metadata: Metadata = {
+	title: {
+		default: "Danyal Ansari — Fullstack Developer",
+		template: "%s | Danyal Ansari",
+	},
+	description:
+		"Portfolio of Danyal Ansari — Fullstack Web Developer based in India. Building modern web applications with cutting-edge technologies.",
+	keywords: [
+		"Danyal Ansari",
+		"Fullstack Developer",
+		"Web Developer",
+		"React",
+		"Next.js",
+		"TypeScript",
+		"Portfolio",
+		"India",
+	],
+	authors: [{ name: "Danyal Ansari" }],
+	creator: "Danyal Ansari",
+	openGraph: {
+		type: "website",
+		locale: "en_US",
+		title: "Danyal Ansari — Fullstack Developer",
+		description:
+			"Building modern web applications with cutting-edge technologies.",
+		siteName: "Danyal Ansari Portfolio",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "Danyal Ansari — Fullstack Developer",
+		description:
+			"Building modern web applications with cutting-edge technologies.",
+		creator: "@danyalansari",
+	},
+	robots: {
+		index: true,
+		follow: true,
+	},
+};
+
 export default function RootLayout({
 	children,
 }: {
