@@ -1,6 +1,9 @@
-import { Outfit, Ovo } from "next/font/google";
+import { Outfit, Ovo, Geist } from "next/font/google";
 import "./globals.css";
 import AppProvider from "./context/AppContext";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const outfit = Outfit({
 	subsets: ["latin"],
@@ -19,7 +22,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" className="scroll-smooth">
+		<html lang="en" className={cn("scroll-smooth", "font-sans", geist.variable)}>
 			<body
 				className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
 			>
