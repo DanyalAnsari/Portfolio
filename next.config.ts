@@ -1,5 +1,7 @@
+import { NextConfig } from "next";
+
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig:NextConfig = {
 	images: {
 		remotePatterns: [
 			{
@@ -9,6 +11,7 @@ const nextConfig = {
 		],
 	},
 	serverExternalPackages: ["better-sqlite3"],
+	transpilePackages:['three']
 };
 
 export default nextConfig;
