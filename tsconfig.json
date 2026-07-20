@@ -8,14 +8,17 @@
     ],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": false,
+    "strict": true,
     "noEmit": true,
-    "incremental": true,
-    "module": "esnext",
     "esModuleInterop": true,
+<<<<<<< HEAD
+=======
+    "module": "esnext",
+>>>>>>> 157bf71ef40affafa879592c1dd5c98cfe9855eb
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "incremental": true,
     "jsx": "react-jsx",
     "plugins": [
       {
@@ -38,5 +41,8 @@
   ],
   "exclude": [
     "node_modules"
+  ],
+  "files": [
+    "node_modules/gsap/types/index.d.ts"
   ]
 }
