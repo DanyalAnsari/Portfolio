@@ -1,92 +1,83 @@
-import type { Metadata } from "next";
+import { Metadata } from "next/types";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
-	subsets: ["latin"],
-	weight: ["300", "400", "500", "600", "700"],
-	variable: "--font-sans",
-	display: "swap",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-	subsets: ["latin"],
-	weight: ["400", "500"],
-	variable: "--font-mono",
-	display: "swap",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-	title: {
-		default: "Danyal Ansari — Fullstack Developer",
-		template: "%s | Danyal Ansari",
-	},
-	description:
-		"Portfolio of Danyal Ansari — Fullstack Web Developer based in India. Building modern web applications with cutting-edge technologies.",
-	keywords: [
-		"Danyal Ansari",
-		"Fullstack Developer",
-		"Web Developer",
-		"React",
-		"Next.js",
-		"TypeScript",
-		"Portfolio",
-		"India",
-	],
-	authors: [{ name: "Danyal Ansari" }],
-	creator: "Danyal Ansari",
-	openGraph: {
-		type: "website",
-		locale: "en_US",
-		title: "Danyal Ansari — Fullstack Developer",
-		description:
-			"Building modern web applications with cutting-edge technologies.",
-		siteName: "Danyal Ansari Portfolio",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Danyal Ansari — Fullstack Developer",
-		description:
-			"Building modern web applications with cutting-edge technologies.",
-		creator: "@danyalansari",
-	},
-	robots: {
-		index: true,
-		follow: true,
-	},
+  title: {
+    default: "Danyal Ansari — Full-Stack Developer",
+    template: "%s | Danyal Ansari",
+  },
+  description:
+    "Portfolio of Danyal Ansari — Full-Stack Developer based in Gorakhpur, India. Building production-grade web applications with Next.js, NestJS, TypeScript, PostgreSQL, and MongoDB.",
+  keywords: [
+    "Danyal Ansari",
+    "Full-Stack Developer",
+    "Backend Developer",
+    "Web Developer",
+    "React",
+    "Next.js",
+    "NestJS",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "MongoDB",
+    "Portfolio",
+    "India",
+    "Gorakhpur",
+  ],
+  authors: [{ name: "Danyal Ansari" }],
+  creator: "Danyal Ansari",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://danyalansari.dev",
+    title: "Danyal Ansari — Full-Stack Developer",
+    description:
+      "Building production-grade web applications with Next.js, NestJS, TypeScript, PostgreSQL, and MongoDB.",
+    siteName: "Danyal Ansari Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Danyal Ansari — Full-Stack Developer",
+    description:
+      "Building production-grade web applications with Next.js, NestJS, TypeScript, PostgreSQL, and MongoDB.",
+    creator: "@danyalansari",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
-	children,
+  children,
 }: {
-	children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-	return (
-		<html
-			lang="en"
-			className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-		>
-			<body className="min-h-screen bg-background text-foreground antialiased">
-				{children}
-				<Toaster
-					position="bottom-right"
-					toastOptions={{
-						style: {
-							background: "var(--color-surface)",
-							border: "1px solid var(--color-border-default)",
-							color: "var(--color-text-primary)",
-							fontFamily: "var(--font-sans)",
-							fontSize: "0.875rem",
-						},
-						classNames: {
-							success:
-								"!border-[var(--color-status-success)]/30 !text-[var(--color-status-success)]",
-							error: "!border-[var(--color-status-danger)]/30",
-						},
-					}}
-				/>
-			</body>
-		</html>
-	);
+  return (
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen overflow-x-hidden bg-background text-foreground antialiased">
+        {children}
+        <Toaster position="bottom-right" />
+      </body>
+    </html>
+  );
 }
