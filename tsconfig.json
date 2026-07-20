@@ -11,10 +11,7 @@
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
-<<<<<<< HEAD
-=======
     "module": "esnext",
->>>>>>> 157bf71ef40affafa879592c1dd5c98cfe9855eb
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
